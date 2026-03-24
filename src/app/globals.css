@@ -1,26 +1,522 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Ecomus-aligned neutral palette — black/white/warm gray */
+  --color-surface: #ffffff;
+  --color-surface-dim: #e8e8e8;
+  --color-surface-bright: #ffffff;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f5f5f5;
+  --color-surface-mid: #ebebeb;
+  --color-surface-high: #e0e0e0;
+  --color-surface-highest: #d5d5d5;
+  --color-surface-variant: #e8e8e8;
+
+  --color-primary: #171c22;
+  --color-primary-ctr: #333333;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed: #e8e8e8;
+  --color-primary-fixed-dim: #999999;
+
+  --color-secondary: #171c22;
+  --color-secondary-ctr: #333333;
+  --color-secondary-fixed: #f5f5f5;
+  --color-secondary-fixed-dim: #cccccc;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-ctr: #171c22;
+  --color-on-secondary-container: #171c22;
+  --color-on-primary-container: #f5f5f5;
+
+  --color-on-surface: #171c22;
+  --color-on-surface-variant: #555555;
+  --color-on-background: #171c22;
+  --color-outline: #999999;
+  --color-outline-variant: #e8e8e8;
+
+  --color-error: #ba1a1a;
+  --color-error-ctr: #ffdad6;
+  --color-on-error: #ffffff;
+
+  --color-inverse-surface: #171c22;
+  --color-inverse-on-surface: #f5f5f5;
+  --color-inverse-primary: #ffffff;
+
+  --color-tertiary: #555555;
+  --color-tertiary-ctr: #777777;
+  --color-tertiary-fixed: #e8e8e8;
+  --color-tertiary-fixed-dim: #cccccc;
+
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* No global border reset — it breaks Tailwind border utilities */
+
+body {
+  font-family: "Inter", sans-serif;
+}
+h1, h2, h3, h4 {
+  font-family: "Manrope", sans-serif;
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ===== TOPBAR + HEADER WRAPPER — zero gap guaranteed ===== */
+/* Topbar + header in normal flow. Header overlaps hero via negative margin on wrapper. */
+.topbar-header-wrapper {
+  position: relative;
+  z-index: 999;
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.topbar-inner {
+  background: #fff;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.topbar-line {
+  height: 1px;
+  background: #ebebeb;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
+/* ===== ECOMUS TOP BAR ===== */
+
+.tf-btn-line {
+  color: #171c22;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tf-btn-line:hover {
+  opacity: 0.7;
+}
+
+/* ===== ECOMUS HEADER ===== */
+
+/* Ecomus .header-default .wrapper-header: min-height 64px */
+.wrapper-header {
+  min-height: 64px;
+}
+
+/* Ecomus .header-absolute: transparent, overlaps hero via negative margin */
+.header-absolute {
+  position: relative;
+  margin-bottom: -64px;
+  padding-top: 0;
+  background-color: transparent;
+}
+
+/* Ecomus nav link: 16px, 500 weight, inline-flex so items stay on one line */
+.nav-link-item {
+  font-size: 16px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  color: #171c22;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.nav-link-item::before {
+  content: "";
+  width: 0;
+  height: 1px;
+  position: absolute;
+  top: 99%;
+  left: auto;
+  right: 0;
+  z-index: 1;
+  background: #171c22;
+  transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+}
+.nav-link-item:hover::before {
+  width: 100%;
+  left: 0;
+  right: auto;
+}
+
+/* When scrolled: fixed solid white */
+.header-scrolled {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background-color: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Ecomus .logo-header img: width 110px */
+.logo-header img {
+  width: 110px;
+  display: block;
+}
+
+/* Nav icon items — Ecomus style */
+.nav-icon-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #171c22;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+.nav-icon-item:hover {
+  opacity: 0.6;
+}
+
+/* Ecomus count-box (wishlist/cart badge) */
+.count-box {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #171c22;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ===== ECOMUS HERO / SLIDER ===== */
+
+/* Ecomus .tf-slideshow: overflow hidden */
+.tf-slideshow {
+  overflow: hidden;
+}
+
+/* Ecomus .wrap-slider: position relative */
+.wrap-slider {
+  position: relative;
+}
+
+/* Hover zoom on slide image — Ecomus .hover-img effect */
+.hero-img {
+  transition: transform 1.5s cubic-bezier(0, 0, 0.44, 1.18);
+}
+.wrap-slider:hover .hero-img,
+.hero-img:hover {
+  transform: scale(1.06);
+}
+
+/* Subheading — Ecomus uppercase small label above heading */
+.hero-subheading {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #171c22;
+  margin-bottom: 14px;
+  line-height: 22px;
+}
+
+/* Ecomus h1: LIGHT weight (~400), huge size */
+.tf-slideshow h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  color: #171c22;
+  letter-spacing: -0.01em;
+}
+
+/* Description text below heading */
+.hero-description {
+  font-size: 16px;
+  line-height: 26px;
+  margin-bottom: 38px;
+  color: #555;
+  max-width: 520px;
+}
+
+/* Ecomus .tf-btn.btn-fill.btn-xl.radius-3 */
+.tf-btn-fill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #171c22;
+  color: #fff;
+  padding: 15px 38px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+.tf-btn-fill:hover {
+  background-color: #333;
+}
+
+/* ===== ECOMUS TEAM / CATEGORIES GRID ===== */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+@media (min-width: 640px) {
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+@media (min-width: 1024px) {
+  .team-grid { grid-template-columns: 1fr 1fr 1fr 1fr; }
+}
+.team-card {
+  text-align: center;
+}
+.team-card .img-wrap {
+  height: 350px;
+  margin-bottom: 16px;
+}
+@media (min-width: 1024px) {
+  .team-card .img-wrap { height: 400px; }
+}
+.team-card .img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.team-info {
+  padding: 8px 0;
+}
+.team-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #171c22;
+  margin-bottom: 4px;
+}
+.team-role {
+  font-size: 14px;
+  color: #555;
+  margin: 0;
+}
+
+/* ===== ECOMUS MASONRY COLLECTION GRID ===== */
+.masonry-section {
+  padding: 60px 0;
+}
+.masonry-container {
+  width: 100%;
+  padding: 0 15px;
+}
+.masonry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+@media (min-width: 768px) {
+  .masonry-grid {
+    grid-template-areas: "item1 item2 item4" "item1 item3 item4";
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .masonry-item-1 { grid-area: item1; }
+  .masonry-item-2 { grid-area: item2; }
+  .masonry-item-3 { grid-area: item3; }
+  .masonry-item-4 { grid-area: item4; }
+}
+.masonry-link {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+/* Masonry image: zoom + brightness on hover */
+.masonry-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: 250px;
+}
+@media (min-width: 768px) {
+  .masonry-img-wrap { min-height: 100%; }
+}
+.masonry-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.5s cubic-bezier(0, 0, 0.44, 1.18), filter 0.5s ease;
+}
+.masonry-link:hover .masonry-img-wrap img {
+  transform: scale(1.06);
+  filter: brightness(0.85);
+}
+
+.masonry-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f2f2f2;
+  padding: 10px 20px;
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #171c22;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.masonry-label:hover {
+  background: #171c22;
+  color: #fff;
+}
+.masonry-arrow {
+  font-size: 14px;
+}
+
+/* ===== ECOMUS .tf-img-with-text — grid 2 cols, image + text ===== */
+.img-with-text {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+@media (min-width: 768px) {
+  .img-with-text {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Image wrapper with hover overlay effect */
+.img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (min-width: 1150px) {
+  .img-wrap::before,
+  .img-wrap::after {
+    content: "";
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: rgb(0, 0, 0);
+    z-index: 3;
+    opacity: 0.1;
+    transition: 0.25s;
+  }
+  .img-wrap::before {
+    top: -100%;
+    left: 0;
+  }
+  .img-wrap::after {
+    bottom: -100%;
+    right: 0;
+  }
+  .img-wrap:hover::before {
+    top: 0;
+  }
+  .img-wrap:hover::after {
+    bottom: 0;
+    transition-delay: 0.25s;
+  }
+}
+
+/* Text content — vertically centered */
+.content-wrap {
+  place-self: center;
+  padding: 20px;
+}
+@media (min-width: 1150px) {
+  .content-wrap {
+    padding-left: 0;
+  }
+}
+.content-wrap-sub {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #171c22;
+}
+.content-wrap-heading {
+  margin-top: 14px;
+  font-size: 52px;
+  line-height: 62px;
+  font-weight: 400;
+  color: #171c22;
+}
+@media (max-width: 1149px) {
+  .content-wrap-heading {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+@media (max-width: 767px) {
+  .content-wrap-heading {
+    font-size: 24px;
+    line-height: 29px;
+  }
+}
+.content-wrap-desc {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 26px;
+  color: #555;
+}
+.content-wrap .tf-btn-fill {
+  margin-top: 34px;
+}
+
+/* ===== FADE ANIMATION — Ecomus .slider-effect-fade ===== */
+.fade-item {
+  transform: translateY(60px);
+  opacity: 0;
+  animation: fadeItemIn 0.8s ease-out forwards;
+}
+
+
+@keyframes fadeItemIn {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== PAGINATION DOTS — Ecomus .sw-dots ===== */
+.sw-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(23, 28, 34, 0.25);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s;
+}
+.sw-dot.active {
+  width: 30px;
+  border-radius: 5px;
+  background: #171c22;
+}
+.sw-dot:hover:not(.active) {
+  background: rgba(23, 28, 34, 0.5);
+}
+
+/* Primary gradient */
+.bg-primary-gradient {
+  background: linear-gradient(to bottom, #0051ae, #0969da);
 }
